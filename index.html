@@ -1581,19 +1581,24 @@ document.addEventListener("click",e=>{
     const again=document.querySelector(`[data-star="${id}|${who}|${k}"]`); if(again) again.focus({preventScroll:true});
     commit(); renderCharts(); }
 });
+const gDateOK=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&+v.slice(0,4)>=1990&&+v.slice(0,4)<=2100;
 document.addEventListener("input",e=>{
   const grv=e.target.dataset?.grv, gdt=e.target.dataset?.gdate, gh=e.target.dataset?.ghours, gsd=e.target.dataset?.gsdate;
-  if(gsd){ if(G[gsd]){ const v=e.target.value; gSet(gsd,"s",/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null); memoSoon(); } return; }
+  if(gsd){ if(G[gsd]){ const v=e.target.value; if(v&&!gDateOK(v)) return; gSet(gsd,"s",v||null); memoSoon(); } return; }
   if(grv){ const [id,w]=grv.split("|"); const g=G[id]; if(g){ const a=g.rv?[...g.rv]:["",""]; a[+w]=e.target.value.slice(0,4000); g.rv=a; gSave(); gSetLater(id,`rv/${w}`,a[+w]); } return; }
-  if(gdt){ if(G[gdt]){ const v=e.target.value; gSet(gdt,"d",/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null); const sm=document.querySelector("#gCounter .sticker small"); if(sm) sm.textContent=fmtDate(v); } return; }
+  if(gdt){ if(G[gdt]){ const v=e.target.value; if(v&&!gDateOK(v)) return; gSet(gdt,"d",v||null); const sm=document.querySelector("#gCounter .sticker small"); if(sm) sm.textContent=fmtDate(v); } return; }
   if(gh){ if(G[gh]){ const v=Math.round((parseFloat(String(e.target.value).replace(",","."))||0)*2)/2; G[gh].h=v; gSave(); gSetLater(gh,"h",v>0&&v<10000?v:null); if(view==="juegos") renderChrome(); } return; }
   const n=e.target.dataset?.note, dt=e.target.dataset?.date;
   if(n){ (S.items[n]||(S.items[n]={})).n=e.target.value.slice(0,600); commit(); }
-  if(dt){ const it=S.items[dt]||(S.items[dt]={}); if(e.target.value) it.d=e.target.value; else delete it.d; commit();
+  if(dt){ if(e.target.value&&!gDateOK(e.target.value)) return; const it=S.items[dt]||(S.items[dt]={}); if(e.target.value) it.d=e.target.value; else delete it.d; commit();
     const sm=document.querySelector(".sticker small"); if(sm) sm.textContent=fmtDate(it.d); }
 });
 
-document.addEventListener("change",e=>{ if(e.target.matches("[data-gdate],[data-gsdate],[data-ghours]")) setTimeout(()=>renderGames(),0); });
+// date fields: Chrome sends "change" at every keystroke while the year is being typed, so redraw only when leaving the field
+let gRedraw=false; // redrawing removes the focused field, which itself fires "focusout": ignore that one
+document.addEventListener("focusout",e=>{ if(gRedraw||!e.target.matches?.("[data-gdate],[data-gsdate],[data-ghours]")) return;
+  setTimeout(()=>{ if(gRedraw) return; const id=document.activeElement?.id; gRedraw=true;
+    try{ renderGames(); if(id&&document.getElementById(id)!==document.activeElement) document.getElementById(id)?.focus({preventScroll:true}); } finally{ gRedraw=false; } },0); });
 
 /* ===================== PERSISTENCE ===================== */
 /* Shared store: Firebase Realtime Database (REST + live stream). Empty = not configured. */
