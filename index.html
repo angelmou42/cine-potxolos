@@ -565,6 +565,8 @@ html[data-luces="off"] .g-res img,html[data-luces="off"] .g-res .ph{background:#
 .ru-c.in{border-left:6px solid var(--sw,var(--orange));cursor:default;background:color-mix(in oklab,var(--paper) 82%,var(--sw,var(--orange)))}
 .ru-c.in:hover{transform:none}
 .ru-c.lifting{opacity:.35}
+.ru-c.ucm:not(.in){border-left:6px solid var(--yellow)}
+.ru-c.ucm small{color:var(--ink);font-weight:700}
 .ru-c .wimg{width:56px;height:80px;border-radius:2px;overflow:hidden;background:repeating-linear-gradient(135deg,#1c1d22 0 8px,#24252b 8px 16px)}
 .ru-c .wimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .ru-c .tx{min-width:0}
@@ -2327,7 +2329,12 @@ const ruOn=()=>RU.opts.filter(o=>o.on);
 function ruPending(kind){
   return kind==="g"
     ? Object.entries(G).filter(([,g])=>g.p).sort((a,b)=>a[1].at-b[1].at).map(([id,g])=>({key:id,n:g.n,img:g.img||g.img2||"",meta:[g.s?`Jugando · día ${gDays(g)}`:"",g.y,g.dev].filter(Boolean).join(" · "),on:false}))
-    : Object.entries(F).sort((a,b)=>a[1].at-b[1].at).map(([id,f])=>({key:id,n:f.n,img:f.img||"",meta:[f.y,f.dir,f.m?fmtMin(f.m):""].filter(Boolean).join(" · "),on:false}));
+    : [...ruNextTape(), ...Object.entries(F).sort((a,b)=>a[1].at-b[1].at).map(([id,f])=>({key:id,n:f.n,img:f.img||"",meta:[f.y,f.dir,f.m?fmtMin(f.m):""].filter(Boolean).join(" · "),on:false}))];
+}
+// the tape that comes next in the Marvel marathon also gets a card in the films' roulette
+function ruNextTape(){
+  const d=currentItem(); if(!d) return [];
+  return [{key:"ucm:"+d.id,ucm:1,n:d.es,img:POSTER[d.id]?"posters/"+POSTER[d.id]:"",meta:["Siguiente del maratón Marvel",d.t==="p"?"":TYPE[d.t],d.y,fmtDur(d)].filter(Boolean).join(" · "),on:false}];
 }
 const ruColor=(on,k)=>{ if(k<0) return ""; let c=RU_COL[k%RU_COL.length]; if(k===on.length-1&&on.length>1&&on.length%RU_COL.length===1) c=RU_COL[2]; return c; };
 function ruOpen(kind){
@@ -2365,7 +2372,7 @@ function ruRender(){
   const on=ruOn();
   const touch=matchMedia("(pointer:coarse)").matches;
   $("#ruList").innerHTML=RU.opts.map((o,i)=>{ const c=ruColor(on,on.indexOf(o));
-    return `<li class="ru-c ${o.on?"in":""}" data-rui="${i}" ${c?`style="--sw:${c}"`:""}><span class="wimg">${o.img?`<img src="${esc(o.img)}" alt="" draggable="false" referrerpolicy="no-referrer">`:""}</span>
+    return `<li class="ru-c ${o.on?"in":""} ${o.ucm?"ucm":""}" data-rui="${i}" ${c?`style="--sw:${c}"`:""}><span class="wimg">${o.img?`<img src="${esc(o.img)}" alt="" draggable="false" referrerpolicy="no-referrer">`:""}</span>
       <span class="tx"><b>${esc(o.n)}</b>${o.meta?`<small>${esc(o.meta)}</small>`:""}${o.on?`<em>En la ruleta</em>`:""}</span>
       <span class="ru-acts"><button type="button" class="ru-tg" data-rutog="${i}" aria-pressed="${o.on}" ${RU.spinning?"disabled":""}>${o.on?"Quitar":"＋ A la ruleta"}</button>${o.key?"":`<button type="button" class="ru-x" data-rudel="${i}" aria-label="Borrar ${esc(o.n)}" ${RU.spinning?"disabled":""}>×</button>`}</span></li>`; }).join("")
     ||`<li class="help">Todavía no hay nada apuntado en la lista. Escribid abajo las opciones para la ruleta.</li>`;
