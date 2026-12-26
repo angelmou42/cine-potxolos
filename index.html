@@ -616,6 +616,11 @@ html[data-luces="off"] .ru-opt .x:hover{background:rgba(255,255,255,.08)}
 .wday b{display:block;font-family:var(--sign);font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
 .wcard small.wsince{color:var(--ink);font-weight:700}
 .ru-ok{font-family:var(--label);font-weight:800;font-size:15px}
+.now-sec{margin-bottom:34px}
+#gNow{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.wcard.now .album{align-content:start;grid-column:1/-1;margin:8px -74px 2px 0;padding-top:10px;border-top:2px dashed color-mix(in oklab,var(--ink) 25%,transparent)}
+.album .msg:empty{display:none}
+.now-none{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;color:var(--on-carpet-2);font-size:16px}
 /* ---------- Un día como hoy ---------- */
 .memo{position:relative;margin-top:14px;background:var(--paper);color:var(--ink);border-radius:6px;padding:12px 16px 14px 22px;box-shadow:0 14px 26px -16px rgba(0,0,0,.7);border-left:8px solid var(--pink)}
 .memo[hidden]{display:none}
@@ -715,6 +720,10 @@ html[data-luces="off"] .memo-x:hover{background:rgba(255,255,255,.08)}
     </section>
   </main>
   <main class="g-only">
+    <section class="now-sec" id="gNowSec" aria-labelledby="gnH">
+      <div class="shelf-head"><h2 id="gnH">Jugando ahora</h2><p>Id guardando aquí las fotos y capturas de la partida. Al terminar, el juego pasa a la estantería con su álbum.</p></div>
+      <ul class="wish" id="gNow"></ul>
+    </section>
     <div class="shelf-head"><h2>Juegos terminados</h2><p>Escribid el nombre y elegid el juego: la portada y la ficha se rellenan solas.</p></div>
     <form class="g-add" id="gAdd" autocomplete="off" role="search" onsubmit="return false">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -725,10 +734,6 @@ html[data-luces="off"] .memo-x:hover{background:rgba(255,255,255,.08)}
     <section class="shelf" id="gShelf" aria-label="Juegos terminados"></section>
     <p class="end" id="gEmpty" hidden></p>
     <section class="counter" id="gCounter" aria-live="polite"></section>
-    <section class="wishes" id="gNowSec" hidden aria-labelledby="gnH">
-      <div class="shelf-head"><h2 id="gnH">Jugando ahora</h2><p>Los juegos que ya habéis empezado, con los días que lleváis. Al terminarlo, tocad «¡Terminado!».</p></div>
-      <ul class="wish" id="gNow"></ul>
-    </section>
     <section class="wishes" aria-labelledby="gwH">
       <div class="shelf-head"><h2 id="gwH">Queremos jugar</h2><p>Los juegos pendientes. Al empezar uno, tocad «Empezamos» y se cuentan los días; al terminarlo, «¡Terminado!» y pasa a la estantería.</p></div>
       <form class="g-add" id="gWishAdd" autocomplete="off" onsubmit="return false">
@@ -1346,10 +1351,10 @@ function renderGames(anim){
               <label class="sr" for="grv-${g.id}-${w}">Reseña de ${esc(nm)}</label><textarea id="grv-${g.id}-${w}" data-grv="${g.id}|${w}" maxlength="4000" placeholder="Reseña de ${esc(nm)}…">${esc(rvs[w]||"")}</textarea></div>`; }).join("")}</div>
           <button type="button" class="g-del ${gSure===g.id?"sure":""}" data-gdel="${g.id}">${gSure===g.id?"¿Seguro? Toca otra vez para quitarlo":"Quitar de la lista"}</button>
         </div>
-        <section class="album" id="phAlbum" data-g="${g.id}" aria-label="Álbum de ${esc(g.n)}">
+        <section class="album" data-g="${g.id}" aria-label="Álbum de ${esc(g.n)}">
           <h3>Álbum</h3>
           <div class="ph-grid"></div>
-          <p class="msg" id="phMsg"></p>
+          <p class="msg" data-phmsg aria-live="polite"></p>
         </section>
       </div>
     </article>`;
@@ -2020,13 +2025,19 @@ function wishCard(kind,id,x){
   return `<li class="wcard ${now?"now":""}" style="--wc:${now?"var(--orange)":kind==="g"?"var(--f5)":"var(--pink)"}"><span class="wimg">${img}</span>
     ${now?`<span class="wday" role="img" aria-label="Día ${days}"><small>día</small><b>${days}</b></span>`:""}
     <span><b>${esc(x.n)}</b>${now?`<small class="wsince">Jugando desde el ${esc(fmtDate(x.s))}</small>`:""}${meta?`<small>${esc(meta)}</small>`:""}${x.ex&&!now?`<span class="wex">${esc(x.ex)}</span>`:""}</span>
-    <span class="wacts">${kind==="g"&&!now?`<button type="button" class="key" data-gplay="${id}"><span class="led"></span>Empezamos</button>`:""}${kind==="g"?`<button type="button" class="key" data-gdone="${id}"><span class="led"></span>¡Terminado!</button>`:""}${now?`<button type="button" class="wdel" data-gstop="${id}">Aún no lo hemos empezado</button>`:""}${x.wp?`<a class="wlink" href="${esc(x.wp)}" target="_blank" rel="noopener noreferrer">Ficha</a>`:""}<button type="button" class="wdel ${sure?"sure":""}" data-wdel="${kind}|${id}">${sure?"¿Seguro? Toca otra vez":"Quitar"}</button></span></li>`;
+    <span class="wacts">${kind==="g"&&!now?`<button type="button" class="key" data-gplay="${id}"><span class="led"></span>Empezamos</button>`:""}${kind==="g"?`<button type="button" class="key" data-gdone="${id}"><span class="led"></span>¡Terminado!</button>`:""}${now?`<button type="button" class="wdel" data-gstop="${id}">Aún no lo hemos empezado</button>`:""}${x.wp?`<a class="wlink" href="${esc(x.wp)}" target="_blank" rel="noopener noreferrer">Ficha</a>`:""}<button type="button" class="wdel ${sure?"sure":""}" data-wdel="${kind}|${id}">${sure?"¿Seguro? Toca otra vez":"Quitar"}</button></span>${now?`
+    <section class="album" data-g="${id}" aria-label="Álbum de ${esc(x.n)}"><h3>Álbum de la partida</h3><div class="ph-grid"></div><p class="msg" data-phmsg aria-live="polite"></p></section>`:""}</li>`;
 }
 /* --- games to play --- */
+var gNowSig=null;
+document.addEventListener("click",e=>{ if(e.target.closest("[data-gopend]")) $("#gwH").scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); });
 function renderGWish(){
   if(view!=="juegos") return;
   const all=Object.entries(G).filter(([,g])=>g.p), now=all.filter(([,g])=>g.s).sort((a,b)=>a[1].s<b[1].s?-1:a[1].s>b[1].s?1:a[1].at-b[1].at), l=all.filter(([,g])=>!g.s).sort((a,b)=>a[1].at-b[1].at);
-  $("#gNowSec").hidden=!now.length; $("#gNow").innerHTML=now.map(([id,g])=>wishCard("g",id,g)).join("");
+  // redrawn only when something changed, so what you are doing in the card is not interrupted
+  const nh=now.length?now.map(([id,g])=>wishCard("g",id,g)).join(""):`<li class="now-none"><span>${l.length?"No tenéis ningún juego empezado. Tocad «Empezamos» en uno de los pendientes.":"No tenéis ningún juego empezado. Apuntad uno en «Queremos jugar» y tocad «Empezamos»."}</span><button type="button" class="key" data-gopend><span class="led"></span>Ver los pendientes</button></li>`;
+  if(gNowSig!==nh){ gNowSig=nh; $("#gNow").innerHTML=nh; }
+  now.forEach(([id])=>phShow(id));
   $("#gWish").innerHTML=l.length?l.map(([id,g])=>wishCard("g",id,g)).join(""):`<li class="wish-empty">${now.length?"No hay más pendientes. Apuntad arriba el siguiente.":"Nada apuntado todavía. Escribid arriba el próximo juego que queráis jugar juntos."}</li>`;
 }
 function gFinish(id){
@@ -2113,7 +2124,7 @@ document.addEventListener("click",e=>{
   const key=wd.dataset.wdel, [k,id]=key.split("|");
   if(wSure!==key){ wSure=key; k==="g"?renderGWish():renderFWish(); $(`[data-wdel="${key}"]`)?.focus(); return; }
   wSure=null;
-  if(k==="g"){ delete G[id]; gSave(); gWrite(id,null); renderGWish(); }
+  if(k==="g"){ delete G[id]; gSave(); gWrite(id,null); phDropGame(id); renderGWish(); }
   else { delete F[id]; fSave(); nWrite("pelis",id,null); renderFWish(); }
 });
 
@@ -2129,9 +2140,13 @@ async function phLoad(gid){
 }
 function phShow(gid){ phRender(); if(!PHt[gid]||Date.now()-PHt[gid]>45000) phLoad(gid); }
 function phRender(){
-  const el=$("#phAlbum"); if(!el) return; const gid=el.dataset.g, l=phList(gid);
+  $$(".album[data-g]").forEach(phDraw);
+}
+function phDraw(el){
+  const gid=el.dataset.g, l=phList(gid);
   const add=`<label class="ph-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Añadir fotos<input type="file" accept="image/*" multiple class="sr" data-phfile="${gid}"></label>`;
-  el.querySelector(".ph-grid").innerHTML=l.map(([id,p],i)=>`<button type="button" class="ph-th" style="--r:${[-2.5,1.8,-1,2.6,-1.8,1][i%6]}deg" data-phopen="${gid}|${i}" aria-label="Abrir la foto ${i+1} de ${l.length}"><img src="${p.t}" alt="" decoding="async"></button>`).join("")+add;
+  const sig=gid+"|"+l.map(x=>x[0]).join(), gr=el.querySelector(".ph-grid"); if(gr.dataset.sig===sig) return; gr.dataset.sig=sig;
+  gr.innerHTML=l.map(([id,p],i)=>`<button type="button" class="ph-th" style="--r:${[-2.5,1.8,-1,2.6,-1.8,1][i%6]}deg" data-phopen="${gid}|${i}" aria-label="Abrir la foto ${i+1} de ${l.length}"><img src="${p.t}" alt="" decoding="async"></button>`).join("")+add;
 }
 function phShrink(file,max,q){
   return new Promise(async(ok,no)=>{
@@ -2142,13 +2157,16 @@ function phShrink(file,max,q){
     c.getContext("2d").drawImage(src,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",q));
   });
 }
-const phMsg=(t,err)=>{ const m=$("#phMsg"); if(m){ m.textContent=t; m.classList.toggle("err",!!err); } };
-document.addEventListener("change",async e=>{
+const phMsg=(gid,t,err)=>$$(".album[data-g]").forEach(a=>{ if(a.dataset.g!==gid) return; const m=a.querySelector("[data-phmsg]"); m.textContent=t; m.classList.toggle("err",!!err); });
+// the picker can stay open for minutes: if its field was redrawn meanwhile, "change" no longer reaches the page, so listen on the field itself
+document.addEventListener("click",e=>{ const i=e.target; if(i.matches?.("[data-phfile]")&&!i.dataset.own){ i.dataset.own="1"; i.addEventListener("change",ev=>{ if(!i.isConnected) phUpload(ev); }); } },true);
+document.addEventListener("change",e=>phUpload(e));
+async function phUpload(e){
   const gid=e.target.dataset?.phfile; if(!gid) return;
   const files=[...e.target.files].filter(f=>/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)); e.target.value=""; if(!files.length) return;
   let done=0, bad=0;
   for(const f of files){
-    phMsg(`Subiendo ${done+bad+1} de ${files.length}…`);
+    phMsg(gid,`Subiendo ${done+bad+1} de ${files.length}…`);
     try{
       const full=await phShrink(f,1600,.8), t=await phShrink(f,380,.72);
       const pid="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -2158,8 +2176,8 @@ document.addEventListener("change",async e=>{
       (PH[gid]||(PH[gid]={}))[pid]=meta; PHfull[pid]=full; done++; phRender();
     }catch(err){ bad++; }
   }
-  phMsg(bad?`${done} subida${done===1?"":"s"}; ${bad} no se ha${bad===1?"":"n"} podido subir${done?"":" (¿sin conexión o un formato raro?)"}.`:`${done===1?"Foto añadida":`${done} fotos añadidas`} al álbum.`,!!bad);
-});
+  phMsg(gid,bad?`${done} subida${done===1?"":"s"}; ${bad} no se ha${bad===1?"":"n"} podido subir${done?"":" (¿sin conexión o un formato raro?)"}.`:`${done===1?"Foto añadida":`${done} fotos añadidas`} al álbum.`,!!bad);
+}
 async function phDropGame(gid){
   try{ const r=await fetch(nURL("fotos",gid)+"?shallow=true"); const d=r.ok?await r.json():null;
     for(const pid in (d||{})) if(phOK(pid)) await nWrite("fotosg",pid,null);
