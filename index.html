@@ -396,7 +396,7 @@ body:not(.v-ucm) .ucm-only,body:not(.v-juntas) .j-only,body:not(.v-juegos) .g-on
 .ph-add svg{width:26px;height:26px;margin:0 auto}
 .ph-add:hover{border-color:var(--ink);color:var(--ink)}
 .ph-add:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
-.lbx{position:fixed;inset:0;z-index:90;background:rgba(6,6,10,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px))}
+.lbx{position:fixed;inset:0;z-index:90;background:rgba(6,6,10,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(12px + env(safe-area-inset-bottom,0px))}
 .lbx[hidden]{display:none}
 .lbx-top{display:flex;justify-content:space-between;align-items:center;color:#d9dbe6;font-family:var(--label);font-weight:700;font-size:16px;padding:0 4px}
 .lbx-stage{position:relative;display:grid;place-items:center;min-height:0;touch-action:pan-y}
@@ -616,6 +616,38 @@ html[data-luces="off"] .ru-opt .x:hover{background:rgba(255,255,255,.08)}
 .wday b{display:block;font-family:var(--sign);font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
 .wcard small.wsince{color:var(--ink);font-weight:700}
 .ru-ok{font-family:var(--label);font-weight:800;font-size:15px}
+.ph-th{position:relative}
+.ph-th span{position:absolute;left:4px;right:4px;bottom:1px;font-family:var(--label);font-weight:700;font-size:12px;line-height:14px;color:#33333a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ph-th.wait img{opacity:.55}
+.ph-th.wait::after{content:"Por subir";position:absolute;left:4px;right:4px;top:4px;background:#141416;color:#ffd23f;font-family:var(--label);font-weight:800;font-size:12px;line-height:18px;text-align:center}
+.ph-tip{display:none;margin:-4px 0 0;font-size:14px;color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){.ph-tip{display:block}}
+.ph-drop{outline:4px dashed var(--yellow);outline-offset:3px}
+.lbx-pie{max-width:560px;width:100%;margin:10px auto 0;padding:0 4px}
+.lbx-pie input{width:100%;min-height:44px;border:0;border-bottom:2px solid rgba(255,255,255,.35);background:none;color:#fff;font-family:var(--body);font-size:17px;text-align:center;border-radius:0}
+.lbx-pie input::placeholder{color:#a9adbd}
+.lbx-pie input:focus{outline:none;border-bottom-color:#ffd23f}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);background:#141416;color:#f0f2ea;border-radius:6px;padding:8px 10px 8px 18px;min-height:52px;font-size:16px;line-height:1.25;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 18px 34px -10px rgba(0,0,0,.8)}
+.toast[hidden]{display:none}
+body:has(#lbx:not([hidden])) .toast{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.toast span{overflow-wrap:anywhere}
+.toast button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#ffd23f;color:#141416;font-family:var(--label);font-weight:800;font-size:16px;cursor:pointer}
+.toast button[hidden]{display:none}
+.pick{position:fixed;inset:0;z-index:92;background:rgba(6,6,10,.8);display:grid;place-items:center;padding:16px}
+.pick[hidden]{display:none}
+.pick-in{width:min(100%,460px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:6px;padding:16px}
+.pick-h{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.pick-h h2{margin:4px 0 0;font-weight:800;font-size:21px;line-height:1.15}
+.pick-h button{flex:none;width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.pick-pv{display:flex;align-items:center;gap:8px;margin:12px 0}
+.pick-pv img{width:64px;height:64px;object-fit:cover;border-radius:3px}
+.pick ul{list-style:none;margin:0;padding:0;overflow-y:auto;display:grid;gap:6px}
+.pick li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:4px;background:var(--paper-2);color:var(--ink);padding:6px 12px 6px 6px;min-height:60px;font:inherit;cursor:pointer}
+.pick li button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.pick .pc{flex:none;width:38px;height:54px;border-radius:2px;overflow:hidden;background:repeating-linear-gradient(135deg,#1c1d22 0 8px,#24252b 8px 16px)}
+.pick .pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pick b{display:block;font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.pick small{font-family:var(--label);font-weight:600;font-size:14px;color:var(--ink-2)}
 .now-sec{margin-bottom:34px}
 #gNow{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .wcard.now .album{align-content:start;grid-column:1/-1;margin:8px -74px 2px 0;padding-top:10px;border-top:2px dashed color-mix(in oklab,var(--ink) 25%,transparent)}
@@ -756,10 +788,16 @@ html[data-luces="off"] .memo-x:hover{background:rgba(255,255,255,.08)}
   </footer>
 </div>
 
+<div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button type="button" id="toastU">Deshacer</button></div>
+<div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickT"><div class="pick-in">
+  <div class="pick-h"><h2 id="pickT"></h2><button type="button" id="pickX" aria-label="Cerrar sin guardar las fotos">×</button></div>
+  <div class="pick-pv" id="pickPv"></div><ul id="pickL"></ul>
+</div></div>
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Foto del álbum">
   <div class="lbx-top"><span id="lbxN"></span><button class="round" data-lbx="close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lbx-stage" id="lbxStage"><img id="lbxImg" alt=""><button class="round lbx-nav prev" data-lbx="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round lbx-nav next" data-lbx="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="lbx-bar"><button class="btn" data-lbx="del" id="lbxDel">Borrar foto</button></div>
+  <form class="lbx-pie" id="lbxPieF"><label class="sr" for="lbxPie">Pie de foto</label><input id="lbxPie" maxlength="140" placeholder="Escribe un pie de foto…" enterkeyhint="done" autocomplete="off"></form>
+  <div class="lbx-bar"><button class="btn" data-lbx="get">Descargar</button><button class="btn" data-lbx="del" id="lbxDel">Borrar foto</button></div>
 </div>
 <div class="ruleta" id="ruleta" hidden role="dialog" aria-modal="true" aria-labelledby="ruT">
   <div class="ru-in">
@@ -1264,6 +1302,8 @@ function gClean(o){
     if(v.r&&typeof v.r==="object") x.r=[rv(v.r[0]),rv(v.r[1])];
     if(v.rv&&typeof v.rv==="object") x.rv=[String(v.rv[0]||"").slice(0,4000),String(v.rv[1]||"").slice(0,4000)];
     if(v.p) x.p=1;
+    if(+v.ph>0) x.ph=+v.ph;
+    if(v.pie&&typeof v.pie==="object"){ const c={}; for(const k in v.pie) if(/^p[a-z0-9]{6,30}$/.test(k)&&typeof v.pie[k]==="string"&&v.pie[k]) c[k]=v.pie[k].slice(0,140); if(Object.keys(c).length) x.pie=c; }
     if(typeof v.s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.s)) x.s=v.s;
     out[id]=x; }
   return out;
@@ -1297,7 +1337,7 @@ function gStream(){
   }catch(e){}
 }
 function gRefresh(){
-  memoSoon(); const ae=document.activeElement;
+  memoSoon(); phSync(); const ae=document.activeElement;
   if(ae&&ae.matches("[data-grv],[data-gdate],[data-gsdate],[data-ghours],#gAddIn")){ $("#gCountTab").textContent=gList().length||""; renderGWish(); if(view==="juegos") renderChrome(); return; }
   renderGames(); if(view==="juegos") renderChrome();
 }
@@ -1352,7 +1392,7 @@ function renderGames(anim){
           <button type="button" class="g-del ${gSure===g.id?"sure":""}" data-gdel="${g.id}">${gSure===g.id?"¿Seguro? Toca otra vez para quitarlo":"Quitar de la lista"}</button>
         </div>
         <section class="album" data-g="${g.id}" aria-label="Álbum de ${esc(g.n)}">
-          <h3>Álbum</h3>
+          <h3>Álbum</h3><p class="ph-tip">También podéis arrastrar las fotos aquí o pegarlas con Ctrl+V.</p>
           <div class="ph-grid"></div>
           <p class="msg" data-phmsg aria-live="polite"></p>
         </section>
@@ -1577,7 +1617,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-gmore]")){ gAll=!gAll; renderGames(); return; }
   const gd=e.target.closest("[data-gdel]");
   if(gd){ const id=gd.dataset.gdel; if(gSure!==id){ gSure=id; renderGames(); $(`[data-gdel="${id}"]`)?.focus(); return; }
-    gSure=null; delete G[id]; gSave(); gWrite(id,null); phDropGame(id); renderGames(); renderChrome(); return; }
+    gSure=null; delGame(id); return; }
   const gs=e.target.closest("[data-gstar]");
   if(gs){ const [id,who,k]=gs.dataset.gstar.split("|"); const g=G[id]; if(!g) return;
     const cur=(g.r||[0,0])[+who], nv=cur===+k?0:+k; gSet(id,`r/${who}`,nv||null); if(!nv&&g.r) g.r[+who]=0;
@@ -2026,7 +2066,7 @@ function wishCard(kind,id,x){
     ${now?`<span class="wday" role="img" aria-label="Día ${days}"><small>día</small><b>${days}</b></span>`:""}
     <span><b>${esc(x.n)}</b>${now?`<small class="wsince">Jugando desde el ${esc(fmtDate(x.s))}</small>`:""}${meta?`<small>${esc(meta)}</small>`:""}${x.ex&&!now?`<span class="wex">${esc(x.ex)}</span>`:""}</span>
     <span class="wacts">${kind==="g"&&!now?`<button type="button" class="key" data-gplay="${id}"><span class="led"></span>Empezamos</button>`:""}${kind==="g"?`<button type="button" class="key" data-gdone="${id}"><span class="led"></span>¡Terminado!</button>`:""}${now?`<button type="button" class="wdel" data-gstop="${id}">Aún no lo hemos empezado</button>`:""}${x.wp?`<a class="wlink" href="${esc(x.wp)}" target="_blank" rel="noopener noreferrer">Ficha</a>`:""}<button type="button" class="wdel ${sure?"sure":""}" data-wdel="${kind}|${id}">${sure?"¿Seguro? Toca otra vez":"Quitar"}</button></span>${now?`
-    <section class="album" data-g="${id}" aria-label="Álbum de ${esc(x.n)}"><h3>Álbum de la partida</h3><div class="ph-grid"></div><p class="msg" data-phmsg aria-live="polite"></p></section>`:""}</li>`;
+    <section class="album" data-g="${id}" aria-label="Álbum de ${esc(x.n)}"><h3>Álbum de la partida</h3><p class="ph-tip">También podéis arrastrar las fotos aquí o pegarlas con Ctrl+V.</p><div class="ph-grid"></div><p class="msg" data-phmsg aria-live="polite"></p></section>`:""}</li>`;
 }
 /* --- games to play --- */
 var gNowSig=null;
@@ -2124,29 +2164,48 @@ document.addEventListener("click",e=>{
   const key=wd.dataset.wdel, [k,id]=key.split("|");
   if(wSure!==key){ wSure=key; k==="g"?renderGWish():renderFWish(); $(`[data-wdel="${key}"]`)?.focus(); return; }
   wSure=null;
-  if(k==="g"){ delete G[id]; gSave(); gWrite(id,null); phDropGame(id); renderGWish(); }
-  else { delete F[id]; fSave(); nWrite("pelis",id,null); renderFWish(); }
+  if(k==="g") delGame(id); else delFilm(id);
 });
 
 /* ===================== PHOTO ALBUM (one per game) ===================== */
 // /fotos/<game>/<photo> = small thumbnail + when/who; /fotosg/<photo> = the full picture, fetched only when opened.
-const PH={}, PHt={}, PHfull={};
+// Captions live in the game itself (juegos/<game>/pie/<photo>), so they arrive live and go in the daily copy.
+// juegos/<game>/ph = when the album last changed: that is how the other phone knows it has to read it again.
+const PH={}, PHt={}, PHfull={}, PHq={}, PHdel=new Set(), PHdone={}, PHseen={}, PHm={};
 const phOK=id=>/^p[a-z0-9]{6,30}$/.test(id);
-const phList=gid=>Object.entries(PH[gid]||{}).filter(([id,p])=>phOK(id)&&p&&typeof p.t==="string"&&p.t.startsWith("data:image/")).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+const isImg=t=>typeof t==="string"&&t.startsWith("data:image/");
+const phPie=(gid,pid)=>G[gid]?.pie?.[pid]||"";
+const phList=gid=>[...Object.entries(PH[gid]||{}).filter(([id])=>!PHq[id]),...Object.values(PHq).filter(x=>x.gid===gid).map(x=>[x.pid,{t:x.t,at:x.at,q:1}])]
+  .filter(([id,p])=>phOK(id)&&!PHdel.has(id)&&p&&isImg(p.t)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
 async function phLoad(gid){
-  PHt[gid]=Date.now();
-  try{ const r=await fetch(nURL("fotos",gid)); if(!r.ok) throw r.status; const d=await r.json(); PH[gid]=d&&typeof d==="object"?d:{}; }catch(e){ PH[gid]=PH[gid]||{}; }
+  const t0=PHt[gid]=Date.now();
+  try{ const r=await fetch(nURL("fotos",gid)); if(!r.ok) throw r.status; const d=await r.json(), old=PH[gid]||{}, now=d&&typeof d==="object"?d:{};
+    for(const pid in old) if(PHdone[pid]>t0&&!now[pid]) now[pid]=old[pid]; // uploaded while this was on its way
+    PH[gid]=now;
+  }catch(e){ PH[gid]=PH[gid]||{}; PHt[gid]=0; }
   phRender();
 }
-function phShow(gid){ phRender(); if(!PHt[gid]||Date.now()-PHt[gid]>45000) phLoad(gid); }
+function phShow(gid){ phRender(); if(!PHt[gid]||Date.now()-PHt[gid]>6e5) phLoad(gid); }
+// the games arrive live; a new "ph" mark means photos were added or removed on another device
+function phSync(){
+  for(const gid in G){ const st=G[gid].ph||0, was=PHseen[gid]; PHseen[gid]=st;
+    if(was===undefined||was===st) continue;
+    phIdx=null; if($(`.album[data-g="${gid}"]`)||lbx?.gid===gid) phLoad(gid); else PHt[gid]=0; }
+  phRender();
+}
+function phStamp(gid){ const g=G[gid]; if(!g) return; g.ph=PHseen[gid]=Date.now(); phIdx=null; gSave(); nWrite("juegos/"+gid,"ph",g.ph); }
 function phRender(){
   $$(".album[data-g]").forEach(phDraw);
+  if(lbx){ const l=phList(lbx.gid), i=l.findIndex(([id])=>id===lbx.pid); if(i<0) lbxShow(); else if(i!==lbx.i||lbx.n!==l.length){ lbx.i=i; lbxCount(l); } }
 }
 function phDraw(el){
   const gid=el.dataset.g, l=phList(gid);
   const add=`<label class="ph-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Añadir fotos<input type="file" accept="image/*" multiple class="sr" data-phfile="${gid}"></label>`;
-  const sig=gid+"|"+l.map(x=>x[0]).join(), gr=el.querySelector(".ph-grid"); if(gr.dataset.sig===sig) return; gr.dataset.sig=sig;
-  gr.innerHTML=l.map(([id,p],i)=>`<button type="button" class="ph-th" style="--r:${[-2.5,1.8,-1,2.6,-1.8,1][i%6]}deg" data-phopen="${gid}|${i}" aria-label="Abrir la foto ${i+1} de ${l.length}"><img src="${p.t}" alt="" decoding="async"></button>`).join("")+add;
+  const m=el.querySelector("[data-phmsg]"), wait=l.filter(x=>x[1].q).length, last=PHm[gid]&&Date.now()-PHm[gid].at<9000?PHm[gid]:null;
+  const text=last?last.t:wait?`${wait===1?"Una foto espera":`${wait} fotos esperan`} a tener conexión. Se ${wait===1?"subirá sola":"subirán solas"}.`:"";
+  if(m.textContent!==text) m.textContent=text; m.classList.toggle("err",!!last?.err);
+  const sig=JSON.stringify([gid,l.map(([id,p])=>[id,p.q||0,phPie(gid,id)])]), gr=el.querySelector(".ph-grid"); if(gr.dataset.sig===sig) return; gr.dataset.sig=sig;
+  gr.innerHTML=l.map(([id,p],i)=>{ const c=phPie(gid,id); return `<button type="button" class="ph-th ${p.q?"wait":""}" style="--r:${[-2.5,1.8,-1,2.6,-1.8,1][i%6]}deg" data-phopen="${gid}|${id}" aria-label="Abrir la foto ${i+1} de ${l.length}${c?`: ${esc(c)}`:""}${p.q?", por subir":""}"><img src="${p.t}" alt="" decoding="async">${c?`<span>${esc(c)}</span>`:""}</button>`; }).join("")+add;
 }
 function phShrink(file,max,q){
   return new Promise(async(ok,no)=>{
@@ -2157,59 +2216,198 @@ function phShrink(file,max,q){
     c.getContext("2d").drawImage(src,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",q));
   });
 }
-const phMsg=(gid,t,err)=>$$(".album[data-g]").forEach(a=>{ if(a.dataset.g!==gid) return; const m=a.querySelector("[data-phmsg]"); m.textContent=t; m.classList.toggle("err",!!err); });
+const phMsg=(gid,t,err)=>{ PHm[gid]={t,err,at:Date.now()}; phRender(); setTimeout(phRender,9100); };
+
+/* --- photos waiting to go up: kept on this device until the web has them --- */
+// The service worker opens the same database (store "compartidas") for photos shared from the gallery.
+let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((ok,no)=>{ const r=indexedDB.open("potxolos",1);
+  r.onupgradeneeded=()=>{ r.result.createObjectStore("cola",{keyPath:"pid"}); r.result.createObjectStore("compartidas",{autoIncrement:true}); };
+  r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }));
+async function idbDo(store,mode,f){ const d=await idb(); return new Promise((ok,no)=>{ const t=d.transaction(store,mode), r=f(t.objectStore(store)); t.oncomplete=()=>ok(r?.result); t.onerror=t.onabort=()=>no(t.error); }); }
+async function qPut(it){ PHq[it.pid]=it; try{ await idbDo("cola","readwrite",s=>s.put(it)); it.disk=1; }catch(e){ it.disk=0; } }
+async function qDel(pid){ delete PHq[pid]; try{ await idbDo("cola","readwrite",s=>s.delete(pid)); }catch(e){} }
+async function phPut(path,val){
+  const r=await fetch(nURL(path,""),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(val),signal:AbortSignal.timeout?.(9e4)});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+}
+let phRun=Promise.resolve(), phBusy=0;
+function phFlush(){ phBusy++; phRun=phRun.then(phFlush1).catch(()=>{}).finally(()=>{ phBusy--; phRender(); }); return phRun; }
+async function phFlush1(){
+  if(!FB_KEY||!Object.keys(PHq).length) return;
+  const work=async()=>{ const touched=new Set();
+    try{
+      for(const it of Object.values(PHq).sort((a,b)=>a.at-b.at)){ const {pid,gid}=it;
+        if(!PHq[pid]||!G[gid]) continue; // removed meanwhile, or its game has not arrived here yet: it keeps waiting
+        if(it.disk&&!await idbDo("cola","readonly",s=>s.get(pid)).catch(()=>it)){ delete PHq[pid]; PHt[gid]=0; continue; } // another tab sent it
+        const meta={t:it.t,at:it.at}; if(it.w===0||it.w===1) meta.w=it.w;
+        await phPut("fotosg/"+pid,it.full);
+        if(PHq[pid]) await phPut(`fotos/${gid}/${pid}`,meta);
+        if(!PHq[pid]){ await nWrite("fotos/"+gid,pid,null); await nWrite("fotosg",pid,null); continue; } // deleted while going up
+        (PH[gid]||(PH[gid]={}))[pid]=meta; PHfull[pid]=it.full; PHdone[pid]=Date.now(); await qDel(pid); touched.add(gid); phRender();
+      }
+    } finally { touched.forEach(phStamp); }
+  };
+  if(navigator.locks) await navigator.locks.request("potxolos-fotos",work); else await work();
+}
+const phRetry=()=>{ if(!phBusy&&Object.keys(PHq).length&&navigator.onLine!==false) phFlush(); };
+addEventListener("online",phRetry); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) phRetry(); }); setInterval(phRetry,30000);
+async function qBoot(){ try{ for(const it of await idbDo("cola","readonly",s=>s.getAll())||[]) if(phOK(it.pid)&&!PHq[it.pid]) PHq[it.pid]={...it,disk:1}; }catch(e){} phRender(); phRetry(); }
+
+const isPic=f=>/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name||"");
+async function phAdd(gid,list){
+  const files=[...list].filter(isPic); if(!files.length||!G[gid]) return;
+  const mine=[]; let bad=0, off=false;
+  for(const [i,f] of files.entries()){
+    phMsg(gid,`Preparando ${i+1} de ${files.length}…`);
+    try{ const full=await phShrink(f,1600,.8), t=await phShrink(f,380,.72), at=Date.now();
+      const it={pid:"p"+at.toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,"0"),gid,full,t,at,w:pushMe}; await qPut(it); mine.push(it); phRender(); phFlush();
+    }catch(err){ bad++; }
+  }
+  if(mine.length) phMsg(gid,`Subiendo ${mine.length===1?"la foto":`${mine.length} fotos`}…`);
+  await phFlush();
+  const left=mine.filter(it=>PHq[it.pid]), done=mine.length-left.length, out=[];
+  if(done) out.push(`${done===1?"Foto añadida":`${done} fotos añadidas`} al álbum.`);
+  if(left.length){ off=true; navigator.storage?.persist?.().catch(()=>{}); out.push(left.every(it=>it.disk)
+    ?`${left.length===1?"Una foto guardada":`${left.length} fotos guardadas`} en este dispositivo: se ${left.length===1?"subirá sola":"subirán solas"} cuando haya conexión.`
+    :"Sin conexión. No cierres la web: se subirá al volver."); }
+  if(bad) out.push(`${bad===1?"Una foto no se ha podido abrir":`${bad} fotos no se han podido abrir`} (formato raro).`);
+  phMsg(gid,out.join(" "),!!bad);
+}
 // the picker can stay open for minutes: if its field was redrawn meanwhile, "change" no longer reaches the page, so listen on the field itself
 document.addEventListener("click",e=>{ const i=e.target; if(i.matches?.("[data-phfile]")&&!i.dataset.own){ i.dataset.own="1"; i.addEventListener("change",ev=>{ if(!i.isConnected) phUpload(ev); }); } },true);
 document.addEventListener("change",e=>phUpload(e));
-async function phUpload(e){
-  const gid=e.target.dataset?.phfile; if(!gid) return;
-  const files=[...e.target.files].filter(f=>/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)); e.target.value=""; if(!files.length) return;
-  let done=0, bad=0;
-  for(const f of files){
-    phMsg(gid,`Subiendo ${done+bad+1} de ${files.length}…`);
-    try{
-      const full=await phShrink(f,1600,.8), t=await phShrink(f,380,.72);
-      const pid="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-      const meta={t,at:Date.now()}; if(pushMe!==null) meta.w=pushMe;
-      if(!await nWrite("fotosg",pid,full)) throw new Error("red");
-      if(!await nWrite(`fotos/${gid}`,pid,meta)){ nWrite("fotosg",pid,null); throw new Error("red"); }
-      (PH[gid]||(PH[gid]={}))[pid]=meta; PHfull[pid]=full; done++; phRender();
-    }catch(err){ bad++; }
-  }
-  phMsg(gid,bad?`${done} subida${done===1?"":"s"}; ${bad} no se ha${bad===1?"":"n"} podido subir${done?"":" (¿sin conexión o un formato raro?)"}.`:`${done===1?"Foto añadida":`${done} fotos añadidas`} al álbum.`,!!bad);
+function phUpload(e){ const gid=e.target.dataset?.phfile; if(!gid) return; const files=[...e.target.files]; e.target.value=""; phAdd(gid,files); }
+
+/* --- other ways in: drag onto the card, paste, share from the gallery --- */
+const phZone=t=>t?.closest?.("#gNow .wcard.now, #gCounter .box");
+const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes("Files");
+let phOver=null;
+const phMark=z=>{ if(phOver===z) return; phOver?.classList.remove("ph-drop"); phOver=z; z?.classList.add("ph-drop"); };
+document.addEventListener("dragover",e=>{ if(!hasFiles(e)||!FB_KEY) return; e.preventDefault(); e.dataTransfer.dropEffect="copy"; phMark(phZone(e.target)||null); });
+document.addEventListener("dragleave",e=>{ if(!e.relatedTarget) phMark(null); });
+document.addEventListener("drop",e=>{ if(!hasFiles(e)||!FB_KEY) return; e.preventDefault(); phMark(null);
+  const files=[...e.dataTransfer.files].filter(isPic), gid=phZone(e.target)?.querySelector(".album")?.dataset.g;
+  if(!files.length){ toast("Eso no es una imagen."); return; } gid?phAdd(gid,files):pickOpen(files); });
+document.addEventListener("paste",e=>{ if(!FB_KEY) return; const cd=e.clipboardData, files=[...(cd?.files||[])].filter(isPic); if(!files.length) return;
+  if(document.activeElement?.matches("input,textarea")&&cd.types.includes("text/plain")) return;
+  e.preventDefault(); const gid=lbx?.gid||$("#gNow .wcard.now:hover .album, #gCounter .box:hover .album")?.dataset.g; gid?phAdd(gid,files):pickOpen(files); });
+let pick=null;
+function pickOpen(files){
+  pickClose(); const games=Object.entries(G).filter(([,g])=>!g.p||g.s).sort((a,b)=>(b[1].p||0)-(a[1].p||0)||((b[1].d||b[1].s||"")<(a[1].d||a[1].s||"")?-1:1));
+  pick={files,urls:files.slice(0,4).map(f=>URL.createObjectURL(f)),from:document.activeElement};
+  $("#pickT").textContent=files.length===1?"¿De qué juego es la foto?":`¿De qué juego son las ${files.length} fotos?`;
+  $("#pickPv").innerHTML=pick.urls.map(u=>`<img src="${u}" alt="">`).join("")+(files.length>4?`<b>+${files.length-4}</b>`:"");
+  $("#pickL").innerHTML=games.length?games.map(([id,g])=>`<li><button type="button" data-pickg="${id}"><span class="pc">${gCover(g)}</span><span><b>${esc(g.n)}</b><small>${g.p?`Jugando · día ${gDays(g)}`:g.d?`Terminado el ${fmtDate(g.d)}`:"Terminado"}</small></span></button></li>`).join("")
+    :`<li class="help">Todavía no hay ningún juego empezado ni terminado. Tocad «Empezamos» en uno de los pendientes y volved a intentarlo.</li>`;
+  $("#pick").hidden=false; document.documentElement.style.overflow="hidden"; setTimeout(()=>$("#pickX").focus(),30);
 }
+function pickClose(){ if(!pick) return; pick.urls.forEach(u=>URL.revokeObjectURL(u)); const f=pick.from; pick=null; $("#pick").hidden=true; document.documentElement.style.overflow=$("#wrapd").hidden&&$("#ruleta").hidden&&$("#lbx").hidden?"":"hidden"; f?.focus?.(); }
+$("#pick").addEventListener("click",e=>{ const b=e.target.closest("[data-pickg]");
+  if(b){ const gid=b.dataset.pickg, files=pick.files; pickClose(); if(!$("#ruleta").hidden) ruClose(); if(!$("#wrapd").hidden) wrapClose(); if(!G[gid].p) gSel=gid; setView("juegos"); phAdd(gid,files);
+    setTimeout(()=>$(`.album[data-g="${gid}"]`)?.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}),60); return; }
+  if(e.target.id==="pick"||e.target.closest("#pickX")) pickClose(); });
+addEventListener("keydown",e=>{ if(pick&&e.key==="Escape"){ e.stopImmediatePropagation(); pickClose(); } });
+// photos shared from the phone's gallery were left on this device by the service worker
+async function shareBoot(){
+  if(location.hash==="#compartir") history.replaceState(null,"",location.pathname+location.search);
+  try{ const l=await idbDo("compartidas","readonly",s=>s.getAll()); if(!l?.length) return;
+    await idbDo("compartidas","readwrite",s=>s.clear()); pickOpen(l); }catch(e){}
+}
+
+/* --- undo: what you remove can come back for a few seconds --- */
+// The heavy part (full pictures) is only erased when the notice goes away; if the web is closed before, it is done next time.
+let toastNow=null;
+function toastEnd(undo){ const t=toastNow; if(!t) return; toastNow=null; clearTimeout(t.timer); $("#toast").hidden=true; undo?t.undo?.():t.commit?.(); }
+function toast(text,undo,commit){
+  toastEnd(false); $("#toastT").textContent=text; $("#toastU").hidden=!undo; $("#toast").hidden=false;
+  toastNow={undo,commit,timer:setTimeout(()=>toastEnd(false),undo?9000:5000)};
+}
+$("#toastU").onclick=()=>toastEnd(true);
+const purGet=()=>{ try{ return JSON.parse(localStorage.getItem("ucm-purga")||"[]"); }catch(e){ return []; } };
+const purSet=l=>{ try{ localStorage.setItem("ucm-purga",JSON.stringify(l)); }catch(e){} };
+const purKey=x=>x.g+"|"+(x.p||"");
+const purDrop=x=>purSet(purGet().filter(y=>purKey(y)!==purKey(x)));
+const purAdd=x=>{ purDrop(x); purSet([...purGet(),{...x,at:Date.now()}]); };
+async function purRun(x){ // erase only what the web confirms is no longer listed
+  try{ const r=await fetch(nURL(x.p?`fotos/${x.g}/${x.p}/at`:`juegos/${x.g}/n`,"")); if(!r.ok) return;
+    if(await r.json()===null&&!(x.p?await nWrite("fotosg",x.p,null):await phDropGame(x.g))) return; purDrop(x); }catch(e){}
+}
+const purBoot=()=>setTimeout(()=>purGet().filter(x=>Date.now()-x.at>2e4).forEach(purRun),6000);
 async function phDropGame(gid){
-  try{ const r=await fetch(nURL("fotos",gid)+"?shallow=true"); const d=r.ok?await r.json():null;
-    for(const pid in (d||{})) if(phOK(pid)) await nWrite("fotosg",pid,null);
-    await nWrite("fotos",gid,null); delete PH[gid]; }catch(e){}
+  const r=await fetch(nURL("fotos",gid)+"?shallow=true"); if(!r.ok) return false; const d=await r.json();
+  for(const pid in (d||{})) if(phOK(pid)&&!await nWrite("fotosg",pid,null)) return false;
+  if(!await nWrite("fotos",gid,null)) return false; delete PH[gid]; PHt[gid]=0; phIdx=null; return true;
 }
+const noNet="Sin conexión: no se ha podido quitar.";
+async function delGame(id){
+  const g=G[id]; if(!g) return; const qs=Object.values(PHq).filter(x=>x.gid===id), x={g:id};
+  const show=()=>{ gSave(); renderGames(); renderChrome(); memoSoon(); }, back=()=>{ G[id]=g; if(!g.p) gSel=id; qs.forEach(qPut); show(); };
+  delete G[id]; qs.forEach(q=>qDel(q.pid)); show(); purAdd(x);
+  if(!await nWrite("juegos",id,null)){ purDrop(x); back(); toast(noNet); return; }
+  toast(`«${g.n}» quitado.`,async()=>{ purDrop(x); back(); if(!await nWrite("juegos",id,g)) toast("Sin conexión: no se ha podido recuperar."); phRetry(); },()=>purRun(x));
+}
+async function delFilm(id){
+  const f=F[id]; if(!f) return; const back=()=>{ F[id]=f; fSave(); renderFWish(); };
+  delete F[id]; fSave(); renderFWish(); if(!await nWrite("pelis",id,null)){ back(); toast(noNet); return; }
+  toast(`«${f.n}» quitada.`,async()=>{ back(); if(!await nWrite("pelis",id,f)) toast("Sin conexión: no se ha podido recuperar."); });
+}
+async function delPhoto(gid,pid){
+  const q=PHq[pid], meta=PH[gid]?.[pid], pie=phPie(gid,pid), x={g:gid,p:pid};
+  PHdel.add(pid); if(q) await qDel(pid); phRender();
+  const back=()=>{ PHdel.delete(pid); if(q) qPut(q).then(phRetry); phRender(); };
+  if(!q){ purAdd(x); if(!await nWrite("fotos/"+gid,pid,null)){ purDrop(x); back(); toast(noNet); return; } phStamp(gid); }
+  toast("Foto borrada.",async()=>{ purDrop(x); back(); if(q) return;
+    (PH[gid]||(PH[gid]={}))[pid]=meta; PHdone[pid]=Date.now(); phRender();
+    if(!await nWrite("fotos/"+gid,pid,meta)) toast("Sin conexión: no se ha podido recuperar."); else phStamp(gid);
+  },()=>{ if(!q) purRun(x); if(pie) pieSet(gid,pid,""); });
+}
+function pieSet(gid,pid,v){
+  const g=G[gid]; if(!g||(g.pie?.[pid]||"")===v) return; const p={...(g.pie||{})}; if(v) p[pid]=v; else delete p[pid];
+  if(Object.keys(p).length) g.pie=p; else delete g.pie; gSave(); phRender();
+  nWrite(`juegos/${gid}/pie`,pid,v||null).then(ok=>{ if(!ok) toast("Sin conexión: el pie de foto no se ha guardado."); });
+}
+
 /* lightbox */
-let lbx=null, lbxSure=false;
+var lbx=null, lbxSure=false;
+function lbxSave(){ if(lbx?.pid) pieSet(lbx.gid,lbx.pid,$("#lbxPie").value.replace(/\s+/g," ").trim().slice(0,140)); }
+function lbxCount(l){ lbx.n=l.length; $("#lbxN").textContent=`${lbx.i+1} / ${l.length}`; $$(".lbx-nav").forEach(b=>b.hidden=l.length<2); }
+function lbxGo(k){ lbxSave(); lbx.i+=k; lbxShow(); }
 function lbxShow(){
-  const l=phList(lbx.gid); if(!l.length){ lbxClose(); return; }
-  lbx.i=(lbx.i+l.length)%l.length; const [pid,p]=l[lbx.i], img=$("#lbxImg");
+  const l=phList(lbx.gid); if(!l.length){ lbx.pid=""; lbxClose(); return; }
+  lbx.i=(lbx.i+l.length)%l.length; const [pid,p]=l[lbx.i], img=$("#lbxImg"); lbx.pid=pid;
   lbxSure=false; $("#lbxDel").classList.remove("sure"); $("#lbxDel").textContent="Borrar foto";
-  $("#lbxN").textContent=`${lbx.i+1} / ${l.length}`; $$(".lbx-nav").forEach(b=>b.hidden=l.length<2);
-  if(PHfull[pid]){ img.src=PHfull[pid]; img.classList.remove("lo"); return; }
+  lbxCount(l); $("#lbxPie").value=phPie(lbx.gid,pid);
+  const full=PHq[pid]?.full||PHfull[pid]; if(full){ img.src=full; img.classList.remove("lo"); return; }
   img.src=p.t; img.classList.add("lo");
-  fetch(nURL("fotosg",pid)).then(r=>r.ok?r.json():null).then(d=>{ if(typeof d==="string"&&d.startsWith("data:image/")){ PHfull[pid]=d; if(lbx&&phList(lbx.gid)[lbx.i]?.[0]===pid){ img.src=d; img.classList.remove("lo"); } } }).catch(()=>{});
+  phFull(pid).then(d=>{ if(d&&lbx?.pid===pid){ img.src=d; img.classList.remove("lo"); } });
 }
-function lbxOpen(gid,i){ lbx={gid,i,from:document.activeElement}; $("#lbx").hidden=false; document.documentElement.style.overflow="hidden"; lbxShow(); setTimeout(()=>$('#lbx [data-lbx="close"]').focus(),30); }
-function lbxClose(){ if(!lbx) return; const f=lbx.from; lbx=null; $("#lbx").hidden=true; document.documentElement.style.overflow=$("#wrapd").hidden&&$("#ruleta").hidden?"":"hidden"; f?.focus?.(); }
+function lbxOpen(gid,pid){ const i=phList(gid).findIndex(([id])=>id===pid); if(i<0) return; lbx={gid,i,from:document.activeElement}; $("#lbx").hidden=false; document.documentElement.style.overflow="hidden"; lbxShow(); setTimeout(()=>$('#lbx [data-lbx="close"]').focus(),30); }
+function lbxClose(){ if(!lbx) return; lbxSave(); const f=lbx.from; lbx=null; $("#lbx").hidden=true; document.documentElement.style.overflow=$("#wrapd").hidden&&$("#ruleta").hidden?"":"hidden"; f?.focus?.(); }
+async function lbxGet(){
+  const {gid,pid}=lbx, d=PHq[pid]?.full||await phFull(pid); if(!d){ toast("Sin conexión: no se ha podido descargar la foto."); return; }
+  const blob=await (await fetch(d)).blob(), at=PHq[pid]?.at||PH[gid]?.[pid]?.at||phAt(pid), file=new File([blob],`${gSlug(G[gid]?.n||"foto")}-${isoDay(at)}-${pid.slice(-4)}.jpg`,{type:"image/jpeg"});
+  // on iPhone the share sheet is what offers "Guardar imagen"; elsewhere a normal download
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare?.({files:[file]})){ try{ await navigator.share({files:[file]}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("Foto guardada en descargas.");
+}
 document.addEventListener("click",e=>{
-  const o=e.target.closest("[data-phopen]"); if(o){ const [g,i]=o.dataset.phopen.split("|"); lbxOpen(g,+i); return; }
+  const o=e.target.closest("[data-phopen]"); if(o){ const [g,p]=o.dataset.phopen.split("|"); lbxOpen(g,p); return; }
   const b=e.target.closest("[data-lbx]"); if(!b||!lbx) return; const a=b.dataset.lbx;
-  if(a==="close") lbxClose(); else if(a==="prev"){ lbx.i--; lbxShow(); } else if(a==="next"){ lbx.i++; lbxShow(); }
+  if(a==="close") lbxClose(); else if(a==="prev") lbxGo(-1); else if(a==="next") lbxGo(1); else if(a==="get") lbxGet();
   else if(a==="del"){
     if(!lbxSure){ lbxSure=true; b.classList.add("sure"); b.textContent="¿Seguro? Toca otra vez"; return; }
-    const [pid]=phList(lbx.gid)[lbx.i]; delete PH[lbx.gid][pid]; delete PHfull[pid];
-    nWrite(`fotos/${lbx.gid}`,pid,null); nWrite("fotosg",pid,null); phRender(); lbxShow();
+    const {gid,pid}=lbx; lbxSave(); delPhoto(gid,pid);
   }
 });
+$("#lbxPieF").addEventListener("submit",e=>{ e.preventDefault(); lbxSave(); $("#lbxPie").blur(); });
+$("#lbxPie").addEventListener("change",lbxSave);
 $("#lbxStage").addEventListener("click",e=>{ if(e.target.id==="lbxStage") lbxClose(); });
-addEventListener("keydown",e=>{ if(!lbx) return; if(e.key==="Escape"){ e.stopImmediatePropagation(); lbxClose(); } else if(e.key==="ArrowLeft"){ lbx.i--; lbxShow(); } else if(e.key==="ArrowRight"){ lbx.i++; lbxShow(); } });
+addEventListener("keydown",e=>{ if(!lbx) return; if(e.key==="Escape"){ e.stopImmediatePropagation(); lbxClose(); return; } if(e.target.id==="lbxPie") return;
+  if(e.key==="ArrowLeft") lbxGo(-1); else if(e.key==="ArrowRight") lbxGo(1); });
 { let x0=null; $("#lbxStage").addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
-  $("#lbxStage").addEventListener("touchend",e=>{ if(x0===null||!lbx) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50){ lbx.i+=dx<0?1:-1; lbxShow(); } }); }
+  $("#lbxStage").addEventListener("touchend",e=>{ if(x0===null||!lbx) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) lbxGo(dx<0?1:-1); }); }
 
 /* ===================== LIGHTS (dark cinema mode) ===================== */
 const darkMQ=matchMedia("(prefers-color-scheme: dark)");
@@ -2545,7 +2743,7 @@ async function phFull(pid){
 }
 async function phOpenPid(gid,pid){
   if(!PHt[gid]) await phLoad(gid);
-  const i=phList(gid).findIndex(([id])=>id===pid); if(i>=0) lbxOpen(gid,i);
+  lbxOpen(gid,pid);
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-phpid]"); if(b){ const [g,p]=b.dataset.phpid.split("|"); phOpenPid(g,p); } });
 const fillThumbs=root=>root.querySelectorAll("img[data-pt]").forEach(async im=>{ const [g,p]=im.dataset.pt.split("|"), t=await phThumb(g,p); if(t) im.src=t; });
@@ -2602,7 +2800,7 @@ async function wrAlbum(Y){
   if(!shown.length||!$("#wrAlb")||wrapCur?.Y!==Y) return;
   const games=new Set(l.map(p=>p.gid)).size;
   el.innerHTML=`<p class="k">El álbum del año</p><p class="ttl">${l.length} ${l.length===1?"foto":"fotos"} de ${games} ${games===1?"juego":"juegos"}</p>
-    <div class="collage">${shown.map((p,i)=>`<button type="button" class="pol" style="--r:${POL[i%9]}deg" data-phpid="${p.gid}|${p.pid}" aria-label="Abrir la foto de ${esc(G[p.gid]?.n||"un juego")}"><img src="${p.t}" alt=""><span>${esc(G[p.gid]?.n||"")}</span></button>`).join("")}</div>
+    <div class="collage">${shown.map((p,i)=>`<button type="button" class="pol" style="--r:${POL[i%9]}deg" data-phpid="${p.gid}|${p.pid}" aria-label="Abrir la foto de ${esc(G[p.gid]?.n||"un juego")}"><img src="${p.t}" alt=""><span>${esc(phPie(p.gid,p.pid)||G[p.gid]?.n||"")}</span></button>`).join("")}</div>
     <div class="btns"><button type="button" class="btn" data-wr="collage">Guardar el collage</button></div><p class="msg" id="wrAlMsg"></p>`;
   wrapCur.alb=shown; wrapCur.albN=l.length; el.hidden=false; requestAnimationFrame(()=>el.classList.add("in"));
 }
@@ -2624,7 +2822,7 @@ async function wrapCollage(s){
     x.shadowColor="rgba(0,0,0,.5)"; x.shadowBlur=26; x.shadowOffsetY=12; x.fillStyle="#fbfaf4"; x.fillRect(-fw/2,-fh/2,fw,fh);
     x.shadowColor="transparent"; const k=Math.max(ph/im.width,ph/im.height), sw=ph/k, sh=ph/k;
     x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,-fw/2+pad,-fh/2+pad,ph,ph);
-    const name=G[p.gid]?.n||""; let t=name; x.font=`700 ${Math.round(cap*.56)}px 'Barlow Condensed'`;
+    const name=phPie(p.gid,p.pid)||G[p.gid]?.n||""; let t=name; x.font=`700 ${Math.round(cap*.56)}px 'Barlow Condensed'`;
     while(t.length>1&&x.measureText(t).width>ph) t=t.slice(0,-1); if(t!==name) t=t.slice(0,-1).trimEnd()+"…";
     x.fillStyle="#2a2a2e"; x.fillText(t,0,-fh/2+pad+ph+cap*.7); x.restore(); });
   x.fillStyle="#aeb7dc"; x.font="700 40px 'Barlow Condensed'";
@@ -2635,6 +2833,6 @@ async function wrapCollage(s){
 /* ===================== BOOT ===================== */
 const saved=lsRead(); if(saved) S=sanitize(saved);
 normalizeReach(); render(); fillSettings(); setView(view);
-if(FB_KEY){ initSync(); gStream(); fStream(); wrapHash(); } else { setSync("local"); gateOpen(); }
+if(FB_KEY){ initSync(); gStream(); fStream(); wrapHash(); qBoot(); shareBoot(); purBoot(); } else { setSync("local"); gateOpen(); }
 wrapUI();
 </script>
